@@ -1,0 +1,84 @@
+/*
+ * Android (Material 3) type ramp used by the onboarding screens.
+ * The Figma file is a native Android design, so these mirror its M3 styles
+ * rather than the web Codex heading scale. Each class is a whole style —
+ * family, size, weight, line-height, tracking — never mix them.
+ */
+.onb-headline {
+  font-family: var(--font-family-system-sans, var(--font-family-base));
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.onb-title {
+  font-family: var(--font-family-system-sans, var(--font-family-base));
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.onb-body {
+  font-family: var(--font-family-system-sans, var(--font-family-base));
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.onb-body-emphasized {
+  font-family: var(--font-family-system-sans, var(--font-family-base));
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.onb-label {
+  font-family: var(--font-family-system-sans, var(--font-family-base));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  margin: 0;
+}
+
+.onb-card-title {
+  font-family: var(--font-family-system-sans, var(--font-family-base));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  margin: 0;
+}
+
+.onb-card-text {
+  font-family: var(--font-family-system-sans, var(--font-family-base));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  margin: 0;
+}
+
+.onb-small {
+  font-family: var(--font-family-system-sans, var(--font-family-base));
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  margin: 0;
+}
+
+/* Inline text links in body copy (bold, progressive). */
+.onb-link {
+  color: var(--color-progressive);
+  font-weight: 700;
+  text-decoration: none;
+}
