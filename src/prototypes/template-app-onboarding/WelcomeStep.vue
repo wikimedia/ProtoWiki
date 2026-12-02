@@ -76,5 +76,7 @@ import wordmark from './assets/wikipedia-wordmark.svg'
   height: 242px;
   margin: auto -2px 0;
   object-fit: cover;
+  /* Fade the sky into the black background instead of a hard edge. */
+  mask-image: linear-gradient(to bottom, transparent 0, #000 48px);
 }
 </style>
