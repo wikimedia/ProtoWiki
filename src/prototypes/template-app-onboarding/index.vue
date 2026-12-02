@@ -109,6 +109,7 @@ onBeforeUnmount(() => clearTimeout(feedTimer))
             v-else-if="step === 'privacy'"
             :image="puzzlePrivacy"
             title="Data & Privacy"
+            centered
           >
             <p>
               We believe that you should not have to provide personal information to participate in
