@@ -158,6 +158,7 @@ onBeforeUnmount(() => clearTimeout(feedTimer))
             v-else-if="step === 'curiosity'"
             :image="puzzleCuriosity"
             title="Follow your curiosity"
+            centered
           >
             <p>Select topics that interest you and we will personalize your feed.</p>
             <p>We collect minimal data that is anonymized.</p>

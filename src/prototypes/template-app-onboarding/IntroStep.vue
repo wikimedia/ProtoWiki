@@ -6,13 +6,18 @@
 interface Props {
   image: string
   title: string
+  /** Center the illustration + copy vertically in the screen. */
+  centered?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), { centered: false })
 </script>
 
 <template>
-  <div class="intro-step">
+  <div
+    class="intro-step"
+    :class="{ 'intro-step--centered': props.centered }"
+  >
     <div class="intro-step__image">
       <img
         :src="props.image"
@@ -37,6 +42,16 @@ const props = defineProps<Props>()
   gap: 16px;
   padding: 96px 24px 24px;
   color: var(--color-base);
+}
+
+.intro-step--centered {
+  flex: 1;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.intro-step--centered .intro-step__body :deep(p:last-child) {
+  margin-bottom: 0;
 }
 
 .intro-step__image {
