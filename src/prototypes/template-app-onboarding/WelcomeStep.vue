@@ -18,7 +18,7 @@ import wordmark from './assets/wikipedia-wordmark.svg'
       >
     </div>
     <div class="welcome-step__copy">
-      <h1 class="onb-headline">
+      <h1 class="onb-headline welcome-step__title">
         All the world’s knowledge
       </h1>
       <p class="onb-body">
@@ -78,5 +78,15 @@ import wordmark from './assets/wikipedia-wordmark.svg'
   object-fit: cover;
   /* Fade the sky into the black background instead of a hard edge. */
   mask-image: linear-gradient(to bottom, transparent 0, #000 48px);
+}
+</style>
+
+<style>
+/* iOS: serif title, the same face and weight the app templates use for
+   serif headings (e.g. the Home feed's featured article). Unscoped because
+   the platform attribute lives on <html>. */
+[data-app-platform='ios'] .welcome-step__title {
+  font-family: var(--font-family-serif);
+  font-weight: var(--font-weight-normal);
 }
 </style>
