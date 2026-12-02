@@ -135,6 +135,7 @@ onBeforeUnmount(() => clearTimeout(feedTimer))
             v-else-if="step === 'languages'"
             :image="puzzleLanguages"
             title="Read in more than 300 languages"
+            centered
           >
             <p class="onboarding__languages-intro">
               We’ve noticed the following languages on your device:
