@@ -51,6 +51,8 @@ import { WikiApi } from './feed/wikiApi'
 
 definePage({
   meta: {
+    title: 'Suggested Edits feed with user contributions',
+    description: 'A prototype demonstrating the approach outlined in T445268#12640870',
     platform: 'web',
   },
 })
