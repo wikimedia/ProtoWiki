@@ -1,0 +1,1 @@
+import{P as a}from"./PlainWrapper-K1nvU2Zj.js";import{d as r,o as t,b as p,w as n,f as o}from"./index-CGrhz9L0.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const f=r({__name:"index",setup(s){return(i,e)=>(t(),p(a,{heading:"Plain wrapper"},{default:n(()=>[...e[0]||(e[0]=[o("p",null,"Starter template — empty plain wrapper.",-1)])]),_:1}))}});export{f as default};
