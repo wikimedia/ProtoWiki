@@ -2,16 +2,17 @@
 import { computed, defineComponent, h, markRaw, useSlots } from 'vue'
 import { RouterLink } from 'vue-router'
 import { CdxButton, CdxIcon } from '@wikimedia/codex'
-import { cdxIconUserAvatarOutline } from '@wikimedia/codex-icons'
+import { cdxIconExpand, cdxIconUserAvatarOutline } from '@wikimedia/codex-icons'
 
 import SettingsPopover from '@/components/settings/SettingsPopover.vue'
 import UserSettingsPanel from '@/components/settings/UserSettingsPanel.vue'
+import { useConfig } from '@/composables/useConfig'
 import { useWordmarkMainPageLink } from '@/composables/useWordmarkMainPageLink'
 import type { HeaderItem } from '@/components/header/headerItems'
 import type { ChromeNavTool } from './headerNavTools'
 import MinervaChromeHeader from './MinervaChromeHeader.vue'
 import MinervaChromeMainMenu from './MinervaChromeMainMenu.vue'
-import { MINERVA_DEFAULT_RIGHT } from './minervaHeaderDefaults'
+import { minervaDefaultRight } from './minervaHeaderDefaults'
 import VectorChromeHeader from './VectorChromeHeader.vue'
 import { globalSkin, globalTheme } from '@/theme'
 import type { Skin, Theme } from '@/theme'
@@ -64,6 +65,8 @@ const props = withDefaults(defineProps<Props>(), {
 
 const slots = useSlots()
 const wordmarkMainPageLink = useWordmarkMainPageLink()
+const { user } = useConfig()
+const isLoggedOut = computed(() => user.value === 'logged-out')
 
 const effectiveSkin = computed<Skin>(() => props.skin ?? globalSkin.value)
 const effectiveTheme = computed<Theme>(() => props.theme ?? globalTheme.value)
@@ -87,6 +90,7 @@ const minervaUserSettingsComponent = defineComponent({
           h(
             CdxButton,
             {
+              class: { 'minerva-chrome-header__user-menu-button': isLoggedOut.value },
               weight: 'quiet',
               size: 'large',
               'aria-label': 'Mock user settings',
@@ -95,8 +99,11 @@ const minervaUserSettingsComponent = defineComponent({
               onClick: toggle,
             },
             {
-              default: () =>
+              // Logged out, production's user menu is a dropdown: avatar + chevron.
+              default: () => [
                 h(CdxIcon, { icon: cdxIconUserAvatarOutline, size: 'medium' }),
+                isLoggedOut.value ? h(CdxIcon, { icon: cdxIconExpand, size: 'x-small' }) : null,
+              ],
             },
           ),
         panel: ({ open }: { open: boolean }) =>
@@ -158,16 +165,17 @@ const minervaMiddle = computed((): HeaderItem[] | undefined => {
 
 const minervaRight = computed((): HeaderItem[] | undefined => {
   if (props.right !== undefined) return props.right
+  const defaults = minervaDefaultRight(isLoggedOut.value)
   // `#user-menu` replaces the default user button, keeping the rest of the bar.
   if (slots['user-menu']) {
-    return MINERVA_DEFAULT_RIGHT.map((item) =>
+    return defaults.map((item) =>
       item.type === 'button' && item.label === 'User menu'
         ? { type: 'component', component: slotBridgeComponent('user-menu') }
         : item,
     )
   }
   if (props.prototypingSettings) {
-    return MINERVA_DEFAULT_RIGHT.map((item) =>
+    return defaults.map((item) =>
       item.type === 'button' && item.label === 'User menu'
         ? { type: 'component', component: minervaUserSettingsComponent }
         : item,
