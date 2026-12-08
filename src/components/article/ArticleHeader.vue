@@ -20,6 +20,7 @@ import {
   cdxIconLanguage,
   cdxIconSearch,
   cdxIconSettings,
+  cdxIconShare,
   cdxIconStar,
   cdxIconUnStar,
 } from '@wikimedia/codex-icons'
@@ -107,6 +108,7 @@ const emit = defineEmits<{
   watchClick: []
   bookmarkClick: []
   downloadClick: []
+  shareClick: []
   moreClick: []
   languageSelect: [link: ArticleLanguageLink]
   languageSettingsClick: []
@@ -286,6 +288,7 @@ function onLanguagePick(row: ArticleLanguageLink) {
         v-if="isLoggedOut"
         class="article-header__icon-toolbar-group article-header__icon-toolbar-group--end"
       >
+        <!-- Minerva (logged out): download, save, edit, share, as in production. -->
         <button
           type="button"
           class="article-header__icon-tool"
@@ -297,10 +300,27 @@ function onLanguagePick(row: ArticleLanguageLink) {
         <button
           type="button"
           class="article-header__icon-tool"
+          :aria-pressed="isBookmarked"
+          :aria-label="isBookmarked ? 'Remove from saved items' : 'Save page'"
+          @click="onBookmarkClick"
+        >
+          <CdxIcon :icon="isBookmarked ? cdxIconBookmark : cdxIconBookmarkOutline" />
+        </button>
+        <button
+          type="button"
+          class="article-header__icon-tool"
           aria-label="Edit"
           @click="$emit('editClick')"
         >
           <CdxIcon :icon="cdxIconEdit" />
+        </button>
+        <button
+          type="button"
+          class="article-header__icon-tool"
+          aria-label="Share"
+          @click="$emit('shareClick')"
+        >
+          <CdxIcon :icon="cdxIconShare" />
         </button>
       </div>
       <template v-else>

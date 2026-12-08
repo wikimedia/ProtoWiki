@@ -2,11 +2,13 @@
 import { computed, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { CdxButton, CdxIcon } from '@wikimedia/codex'
+import { cdxIconExpand } from '@wikimedia/codex-icons'
 
 import { resolveHeaderIcon } from '@/components/header/headerIcons'
 import type { HeaderItem } from '@/components/header/headerItems'
 import MobileSearchOverlay from '@/components/search/MobileSearchOverlay.vue'
-import { MINERVA_DEFAULT_RIGHT } from './minervaHeaderDefaults'
+import { minervaDefaultRight } from './minervaHeaderDefaults'
+import { useConfig } from '@/composables/useConfig'
 import { useWordmarkMainPageLink } from '@/composables/useWordmarkMainPageLink'
 import { globalTheme } from '@/theme'
 import type { Theme } from '@/theme'
@@ -55,6 +57,8 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const effectiveTheme = computed<Theme>(() => props.theme ?? globalTheme.value)
+const { user } = useConfig()
+const isLoggedOut = computed(() => user.value === 'logged-out')
 const wordmarkMainPageLink = useWordmarkMainPageLink()
 
 const wordmarkResolved = computed(
@@ -71,7 +75,10 @@ function clampFlank(items: HeaderItem[], side: 'left' | 'right'): HeaderItem[] {
 
 const effectiveLeft = computed(() => clampFlank(props.left ?? DEFAULT_LEFT, 'left'))
 const effectiveRight = computed(() =>
-  clampFlank(withDefaultSearchHandler(props.right ?? MINERVA_DEFAULT_RIGHT), 'right'),
+  clampFlank(
+    withDefaultSearchHandler(props.right ?? minervaDefaultRight(isLoggedOut.value)),
+    'right',
+  ),
 )
 const effectiveMiddle = computed(() => props.middle ?? [])
 
@@ -219,6 +226,10 @@ function isExternalHref(href: string): boolean {
           </a>
           <CdxButton
             v-else-if="item.type === 'button'"
+            :class="{
+              'minerva-chrome-header__user-menu-button':
+                isLoggedOut && item.icon === 'user-avatar-outline',
+            }"
             weight="quiet"
             size="large"
             :aria-label="item.label"
@@ -227,6 +238,12 @@ function isExternalHref(href: string): boolean {
             <CdxIcon
               :icon="resolveHeaderIcon(item.icon)!"
               :size="item.icon === 'user-avatar-outline' ? 'medium' : undefined"
+            />
+            <!-- Logged out, production's user menu is a dropdown: avatar + chevron. -->
+            <CdxIcon
+              v-if="isLoggedOut && item.icon === 'user-avatar-outline'"
+              :icon="cdxIconExpand"
+              size="x-small"
             />
           </CdxButton>
         </template>
@@ -313,6 +330,14 @@ function isExternalHref(href: string): boolean {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Logged-out user menu (avatar + chevron) is wider than the square icon buttons. */
+.minerva-chrome-header__right :deep(.cdx-button.minerva-chrome-header__user-menu-button) {
+  width: auto;
+  max-width: none;
+  gap: var(--spacing-12, 2px);
+  padding: 0 var(--spacing-25, 4px);
 }
 
 .minerva-chrome-header__left :deep(.cdx-button) {
