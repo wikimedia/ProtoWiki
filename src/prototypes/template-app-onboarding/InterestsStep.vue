@@ -65,7 +65,7 @@ const TOPICS = [
 const LEFT_COLUMN: InterestCard[] = [
   { id: 'art', title: 'Art', description: 'Creative work to evoke aesthetic response' },
   { id: 'football', title: 'American football rules', image: football },
-  { id: 'ballet', title: 'American football rules', image: ballet },
+  { id: 'ballet', title: "1921 Women's Olympiad", image: ballet },
   {
     id: 'matterhorn',
     title: 'Matterhorn',
@@ -120,7 +120,7 @@ function deselectAll(): void {
 
 <template>
   <div class="interests-step">
-    <h1 class="onb-title interests-step__title">
+    <h1 class="interests-step__title">
       What are you interested in?
     </h1>
 
@@ -129,7 +129,6 @@ function deselectAll(): void {
         <CdxIcon :icon="cdxIconSearch" />
       </span>
       <input
-        class="onb-body"
         type="search"
         placeholder="Search for an article"
       >
@@ -179,13 +178,13 @@ function deselectAll(): void {
             alt=""
           >
           <span class="interests-card__text">
-            <span class="onb-card-title interests-card__title">{{ card.title }}</span>
-            <span
+            <span class="interests-card__title">{{ card.title }}</span>
+            <small
               v-if="card.description"
-              class="onb-card-text interests-card__description"
+              class="interests-card__description"
             >
               {{ card.description }}
-            </span>
+            </small>
           </span>
           <span
             v-if="selectedCards.has(card.id)"
@@ -201,16 +200,11 @@ function deselectAll(): void {
     </div>
 
     <div class="interests-step__status">
-      <p
-        v-if="selectedCount === 0"
-        class="onb-label"
-      >
+      <small v-if="selectedCount === 0">
         Select at least one interest
-      </p>
+      </small>
       <template v-else>
-        <p class="onb-label">
-          {{ selectedCount }} selected
-        </p>
+        <small>{{ selectedCount }} selected</small>
         <CdxButton
           weight="quiet"
           size="small"
@@ -233,16 +227,17 @@ function deselectAll(): void {
 }
 
 .interests-step__title {
-  padding: 40px 20px 12px;
+  padding: var(--spacing-250, 40px) var(--spacing-125, 20px) var(--spacing-75, 12px);
+  margin: 0;
 }
 
 .interests-step__search {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--spacing-25, 4px);
   height: 56px;
-  margin: 0 16px;
-  padding: 4px;
+  margin: 0 var(--spacing-100, 16px);
+  padding: var(--spacing-25, 4px);
   box-sizing: border-box;
   border-radius: 28px;
   background-color: var(--background-color-interactive-subtle);
@@ -264,6 +259,7 @@ function deselectAll(): void {
   border: 0;
   background: none;
   color: var(--color-base);
+  font: inherit;
   outline: none;
 }
 
@@ -274,8 +270,8 @@ function deselectAll(): void {
 .interests-step__topics {
   display: flex;
   flex-shrink: 0;
-  gap: 8px;
-  padding: 14px 16px;
+  gap: var(--spacing-50, 8px);
+  padding: 14px var(--spacing-100, 16px);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -284,17 +280,18 @@ function deselectAll(): void {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 8px;
-  margin: 8px 0;
-  padding: 4px 12px;
-  border: 1px solid var(--background-color-interactive);
+  gap: var(--spacing-50, 8px);
+  margin: var(--spacing-50, 8px) 0;
+  padding: var(--spacing-25, 4px) var(--spacing-75, 12px);
+  border: 1px solid var(--border-color-subtle);
   border-radius: 8px;
   background-color: var(--background-color-interactive-subtle);
   color: var(--color-base);
-  font-family: var(--font-family-system-sans, var(--font-family-base));
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 24px;
+  /* Codex Small style. */
+  font-family: inherit;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-small);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -312,9 +309,9 @@ function deselectAll(): void {
 .interests-step__grid {
   display: flex;
   flex: 1;
-  gap: 16px;
+  gap: var(--spacing-100, 16px);
   min-height: 0;
-  padding: 2px 16px 16px;
+  padding: var(--spacing-12, 2px) var(--spacing-100, 16px) var(--spacing-100, 16px);
   overflow-y: auto;
 }
 
@@ -322,7 +319,7 @@ function deselectAll(): void {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--spacing-100, 16px);
   min-width: 0;
 }
 
@@ -333,8 +330,9 @@ function deselectAll(): void {
   flex-shrink: 0;
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--background-color-interactive);
+  border: 1px solid var(--border-color-subtle);
   border-radius: 16px;
+  font: inherit;
   background-color: var(--background-color-base);
   color: var(--color-base);
   text-align: start;
@@ -357,7 +355,14 @@ function deselectAll(): void {
 .interests-card__text {
   display: flex;
   flex-direction: column;
-  padding: 8px;
+  padding: var(--spacing-50, 8px);
+}
+
+.interests-card__title {
+  /* Codex Body style, bold like CdxCard's title. */
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-medium);
 }
 
 .interests-card__description {
@@ -374,8 +379,8 @@ function deselectAll(): void {
 
 .interests-card__check {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
+  right: var(--spacing-50, 8px);
+  bottom: var(--spacing-50, 8px);
   display: flex;
   color: var(--color-progressive);
 }
@@ -391,8 +396,8 @@ function deselectAll(): void {
   justify-content: space-between;
   box-sizing: border-box;
   height: 48px;
-  padding: 4px 16px;
-  border-top: 0.5px solid var(--background-color-interactive);
+  padding: var(--spacing-25, 4px) var(--spacing-100, 16px);
+  border-top: 0.5px solid var(--border-color-subtle);
 }
 
 .interests-step__status .cdx-button {

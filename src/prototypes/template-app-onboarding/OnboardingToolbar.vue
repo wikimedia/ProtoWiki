@@ -82,8 +82,8 @@ const emit = defineEmits<{
   justify-content: space-between;
   box-sizing: border-box;
   min-height: 53px;
-  padding: 0 8px;
-  border-top: 0.5px solid var(--background-color-interactive);
+  padding: 0 var(--spacing-50, 8px);
+  border-top: 0.5px solid var(--border-color-subtle);
   background-color: var(--background-color-base);
 }
 
@@ -98,7 +98,6 @@ const emit = defineEmits<{
 
 .onboarding-toolbar__skip.cdx-button {
   color: var(--color-placeholder);
-  font-size: 16px;
 }
 
 .onboarding-toolbar__next.cdx-button {
@@ -110,7 +109,7 @@ const emit = defineEmits<{
   position: absolute;
   left: 50%;
   display: flex;
-  gap: 12px;
+  gap: var(--spacing-75, 12px);
   transform: translateX(-50%);
 }
 

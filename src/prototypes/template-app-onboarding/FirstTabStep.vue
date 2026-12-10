@@ -67,7 +67,7 @@ const GROUPS = [
 
 <template>
   <div class="first-tab-step">
-    <h1 class="onb-title first-tab-step__title">
+    <h1 class="first-tab-step__title">
       What would you like to see first?
     </h1>
 
@@ -82,7 +82,7 @@ const GROUPS = [
         name="first-tab"
         :input-value="group.value"
       >
-        <span class="onb-body-emphasized">{{ group.label }}</span>
+        {{ group.label }}
       </CdxRadio>
 
       <div
@@ -109,12 +109,10 @@ const GROUPS = [
             >{{ card.badge.label }}</span>
           </div>
           <div class="mini-card__text">
-            <p class="onb-card-title mini-card__title">
+            <p class="mini-card__title">
               {{ card.title }}
             </p>
-            <p class="onb-card-text mini-card__description">
-              {{ card.description }}
-            </p>
+            <small class="mini-card__description">{{ card.description }}</small>
           </div>
         </article>
       </div>
@@ -129,19 +127,20 @@ const GROUPS = [
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding-top: 32px;
+  padding-top: var(--spacing-200, 32px);
   color: var(--color-base);
 }
 
 .first-tab-step__title {
-  padding: 8px 16px;
+  padding: var(--spacing-50, 8px) var(--spacing-100, 16px);
+  margin: 0;
 }
 
 .first-tab-step__group {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 8px 0 24px 24px;
+  gap: var(--spacing-100, 16px);
+  padding: var(--spacing-50, 8px) 0 var(--spacing-150, 24px) var(--spacing-150, 24px);
 }
 
 .first-tab-step__radio {
@@ -150,8 +149,8 @@ const GROUPS = [
 
 .first-tab-step__slider {
   display: flex;
-  gap: 16px;
-  padding-right: 16px;
+  gap: var(--spacing-100, 16px);
+  padding-right: var(--spacing-100, 16px);
   overflow-x: auto;
   scrollbar-width: none;
   cursor: pointer;
@@ -165,7 +164,7 @@ const GROUPS = [
   height: 229px;
   box-sizing: border-box;
   overflow: hidden;
-  border: 1px solid var(--background-color-interactive);
+  border: 1px solid var(--border-color-subtle);
   border-radius: 16px;
   background-color: var(--background-color-base);
 }
@@ -199,15 +198,17 @@ const GROUPS = [
 .mini-card__badge {
   position: absolute;
   z-index: 1;
-  bottom: 8px;
-  left: 8px;
-  padding: 4px 12px;
+  bottom: var(--spacing-50, 8px);
+  left: var(--spacing-50, 8px);
+  padding: var(--spacing-25, 4px) var(--spacing-75, 12px);
   border-radius: 8px;
-  color: var(--background-color-interactive-subtle);
-  font-family: var(--font-family-system-sans, var(--font-family-base));
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
+  /* White in light mode, dark grey in dark mode, against the progressive /
+     success backgrounds (which get lighter in dark mode). */
+  color: var(--color-inverted);
+  /* Codex Small style. */
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-small);
 }
 
 .mini-card__badge--progressive {
@@ -220,18 +221,26 @@ const GROUPS = [
 
 .mini-card__badge--dark {
   background-color: var(--background-color-progressive--active);
+  /* This background stays dark navy in both themes, so keep the text white. */
+  color: var(--color-inverted-fixed);
 }
 
 .mini-card__text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--spacing-25, 4px);
   height: 118px;
   box-sizing: border-box;
-  padding: 16px;
+  padding: var(--spacing-100, 16px);
 }
 
 .mini-card__title {
+  margin: 0;
+  /* Codex Body style, bold like CdxCard's title. */
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-medium);
+
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -243,6 +252,6 @@ const GROUPS = [
   color: var(--color-subtle);
   white-space: pre-line;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
 }
 </style>

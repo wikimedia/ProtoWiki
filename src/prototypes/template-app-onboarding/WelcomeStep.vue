@@ -18,16 +18,15 @@ import wordmark from './assets/wikipedia-wordmark.svg'
       >
     </div>
     <div class="welcome-step__copy">
-      <h1 class="onb-headline welcome-step__title">
+      <h1 class="welcome-step__title">
         All the world’s knowledge
       </h1>
-      <p class="onb-body">
+      <p>
         Wikipedia is a free online encyclopedia with 65 million articles collaboratively written and
         maintained in more than 300 languages by a community of volunteers.
       </p>
-      <p class="onb-body">
+      <p>
         <a
-          class="onb-link"
           href="https://en.wikipedia.org/wiki/Wikipedia:About"
           target="_blank"
         >Learn more about Wikipedia</a>
@@ -62,12 +61,13 @@ import wordmark from './assets/wikipedia-wordmark.svg'
 .welcome-step__copy {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 40px 24px 0;
+  gap: var(--spacing-100, 16px);
+  padding: var(--spacing-250, 40px) var(--spacing-150, 24px) 0;
 }
 
-.welcome-step__copy .onb-link {
-  color: var(--color-progressive);
+.welcome-step__copy h1,
+.welcome-step__copy p {
+  margin: 0;
 }
 
 .welcome-step__hero {
@@ -81,12 +81,3 @@ import wordmark from './assets/wikipedia-wordmark.svg'
 }
 </style>
 
-<style>
-/* iOS: serif title, the same face and weight the app templates use for
-   serif headings (e.g. the Home feed's featured article). Unscoped because
-   the platform attribute lives on <html>. */
-[data-app-platform='ios'] .welcome-step__title {
-  font-family: var(--font-family-serif);
-  font-weight: var(--font-weight-normal);
-}
-</style>

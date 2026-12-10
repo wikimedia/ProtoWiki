@@ -24,10 +24,9 @@ import { cdxIconLogoWikipedia } from '@wikimedia/codex-icons'
 
 import MobileWrapper from '@/components/MobileWrapper.vue'
 
-import './onboarding-type.css'
-import puzzleCuriosity from './assets/puzzle-curiosity.gif'
-import puzzleLanguages from './assets/puzzle-languages.gif'
-import puzzlePrivacy from './assets/puzzle-privacy.gif'
+import puzzleCuriosity from './assets/puzzle-curiosity.png'
+import puzzleLanguages from './assets/puzzle-languages.png'
+import puzzlePrivacy from './assets/puzzle-privacy.png'
 import BuildingFeedStep from './BuildingFeedStep.vue'
 import FirstTabStep from './FirstTabStep.vue'
 import InterestsStep from './InterestsStep.vue'
@@ -118,13 +117,11 @@ onBeforeUnmount(() => clearTimeout(feedTimer))
             <p>
               Learn more about our
               <a
-                class="onb-link"
                 href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy"
                 target="_blank"
               >privacy policy</a>
               and
               <a
-                class="onb-link"
                 href="https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
                 target="_blank"
               >terms of use</a>
@@ -143,14 +140,13 @@ onBeforeUnmount(() => clearTimeout(feedTimer))
             <ul class="onboarding__languages">
               <li>
                 <strong>English</strong>
-                <span>Primary</span>
+                <small>Primary</small>
               </li>
               <li lang="zh">
                 中文
               </li>
             </ul>
             <a
-              class="onb-link"
               href="#"
               @click.prevent
             >Add or edit your languages</a>
@@ -219,11 +215,11 @@ onBeforeUnmount(() => clearTimeout(feedTimer))
 }
 
 .onboarding__languages-intro {
-  margin-bottom: 16px !important;
+  margin-bottom: var(--spacing-100, 16px) !important;
 }
 
 .onboarding__languages {
-  margin: 0 0 16px;
+  margin: 0 0 var(--spacing-100, 16px);
   padding: 0;
   list-style: none;
 }
@@ -231,22 +227,16 @@ onBeforeUnmount(() => clearTimeout(feedTimer))
 .onboarding__languages li {
   display: flex;
   flex-direction: column;
-  padding: 12px 0;
-  border-bottom: 0.5px solid var(--background-color-interactive);
+  padding: var(--spacing-75, 12px) 0;
+  border-bottom: 0.5px solid var(--border-color-subtle);
 }
 
 .onboarding__languages li:first-child {
-  border-top: 0.5px solid var(--background-color-interactive);
+  border-top: 0.5px solid var(--border-color-subtle);
 }
 
-.onboarding__languages strong {
-  font-weight: 700;
-}
-
-.onboarding__languages span {
+.onboarding__languages small {
   color: var(--color-subtle);
-  font-size: 14px;
-  letter-spacing: 0;
 }
 
 .onboarding-fade-enter-active,
@@ -257,5 +247,25 @@ onBeforeUnmount(() => clearTimeout(feedTimer))
 .onboarding-fade-enter-from,
 .onboarding-fade-leave-to {
   opacity: 0;
+}
+</style>
+
+<style>
+/* Screen titles: Codex Heading 3 (the sans-serif bold heading) on both
+   platforms. Unscoped so it reaches the h1 in every step component. */
+.onboarding h1 {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-x-large);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-x-large);
+}
+
+/* iOS only: the Welcome title keeps the serif Codex Heading 1 style.
+   The platform attribute lives on <html>. */
+[data-app-platform='ios'] .onboarding .welcome-step__title {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-xxx-large);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-xxx-large);
 }
 </style>
