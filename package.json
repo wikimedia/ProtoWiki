@@ -25,7 +25,6 @@
     "@wikimedia/codex": "^2.7.0",
     "@wikimedia/codex-design-tokens": "^2.7.0",
     "@wikimedia/codex-icons": "^2.7.0",
-    "lottie-web": "^5.12.2",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"
   },
