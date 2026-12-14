@@ -11,7 +11,7 @@ import elephant from './assets/interest-elephant.jpg'
 import football from './assets/interest-football.jpg'
 import guernica from './assets/interest-guernica.jpg'
 import matterhorn from './assets/interest-matterhorn.jpg'
-import ballet from './assets/interest-media5.jpg'
+import ballet from './assets/interest-ballet.jpg'
 import postmodern from './assets/interest-postmodern.jpg'
 
 interface InterestCard {
