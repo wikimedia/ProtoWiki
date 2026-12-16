@@ -6,7 +6,7 @@ import {
   cdxIconAppearance,
   cdxIconBell,
   cdxIconBookmarkList,
-  cdxIconDownTriangle,
+  cdxIconExpand,
   cdxIconMenu,
   cdxIconSearch,
   cdxIconTray,
@@ -315,9 +315,9 @@ function goToSavedPages(): void {
                   >
                     <CdxIcon :icon="cdxIconUserAvatar" />
                     <CdxIcon
-                      class="vector-chrome-header__user-menu-caret"
-                      :icon="cdxIconDownTriangle"
-                      size="small"
+                      class="vector-chrome-header__user-menu-chevron"
+                      :icon="cdxIconExpand"
+                      size="x-small"
                     />
                   </CdxButton>
                 </template>
@@ -328,9 +328,9 @@ function goToSavedPages(): void {
               <CdxButton v-else weight="quiet" aria-label="User menu" aria-haspopup="menu">
                 <CdxIcon :icon="cdxIconUserAvatar" />
                 <CdxIcon
-                  class="vector-chrome-header__user-menu-caret"
-                  :icon="cdxIconDownTriangle"
-                  size="small"
+                  class="vector-chrome-header__user-menu-chevron"
+                  :icon="cdxIconExpand"
+                  size="x-small"
                 />
               </CdxButton>
             </slot>
@@ -490,17 +490,14 @@ a.vector-chrome-header__text-link:hover {
   padding: 0.5rem 0.4rem;
 }
 
+/* Vector 2022 logged-in user menu: avatar plus a 12px chevron
+   (`mixin-vector-arrowed-dropdown-toggle`), Codex's own gap, 6px side padding. */
 .vector-chrome-header__user-menu .cdx-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  min-width: calc(var(--size-icon-medium, 32px) + 0.75rem);
-  padding-inline-end: 0.25rem;
+  padding: 0 var(--spacing-35);
 }
 
-.vector-chrome-header__user-menu-caret {
+.vector-chrome-header__user-menu-chevron {
   flex-shrink: 0;
-  margin-inline-start: -0.125rem;
 }
 
 .vector-chrome-header[data-theme='dark'] .vector-chrome-header__wordmark-img,
@@ -563,9 +560,10 @@ a.vector-chrome-header__text-link:hover {
     padding: 0.7rem;
   }
 
+  /* Vector widens the side padding below its tablet breakpoint. */
   .vector-chrome-header__user-menu .cdx-button {
     width: auto;
-    min-width: calc(var(--size-icon-large, 40px) + 0.75rem);
+    padding: 0 var(--spacing-75);
   }
 }
 </style>
