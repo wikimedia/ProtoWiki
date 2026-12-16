@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, ref, watch } from 'vue'
+import { computed, inject, ref, watch, type ComponentPublicInstance } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import {
   CdxButton,
@@ -12,10 +12,10 @@ import {
 import {
   cdxIconBookmark,
   cdxIconBookmarkOutline,
-  cdxIconDownTriangle,
   cdxIconDownload,
   cdxIconEdit,
   cdxIconEllipsis,
+  cdxIconExpand,
   cdxIconHistory,
   cdxIconLanguage,
   cdxIconSearch,
@@ -140,7 +140,7 @@ function onBookmarkClick() {
 
 const langMenuOpen = ref(false)
 const langSearch = ref('')
-const langAnchor = ref<HTMLElement | null>(null)
+const langAnchor = ref<HTMLElement | ComponentPublicInstance | null>(null)
 
 const filteredLanguageLinks = computed(() => {
   const q = langSearch.value.trim().toLowerCase()
@@ -183,19 +183,20 @@ function onLanguagePick(row: ArticleLanguageLink) {
         v-if="effectiveSkin === 'desktop' && !props.mainPage"
         class="article-header__lang-anchor"
       >
-        <button
+        <CdxButton
           ref="langAnchor"
-          type="button"
           class="article-header__languages"
+          action="progressive"
+          weight="quiet"
           :aria-expanded="langMenuOpen"
           aria-haspopup="dialog"
           :aria-controls="langMenuOpen ? 'article-header-lang-menu' : undefined"
           @click="langMenuOpen = !langMenuOpen"
         >
-          <CdxIcon class="article-header__lang-icon" :icon="cdxIconLanguage" size="small" />
-          <span>{{ languagesButtonLabel }}</span>
-          <CdxIcon class="article-header__caret" :icon="cdxIconDownTriangle" size="small" />
-        </button>
+          <CdxIcon :icon="cdxIconLanguage" />
+          {{ languagesButtonLabel }}
+          <CdxIcon :icon="cdxIconExpand" size="x-small" />
+        </CdxButton>
       </div>
     </div>
 
@@ -472,34 +473,11 @@ function onLanguagePick(row: ArticleLanguageLink) {
   flex-shrink: 0;
 }
 
+/* Vector 2022 language button: a quiet progressive Codex button at 14px, whose
+   padding overhangs the content edge so the caret lines up with the rule below. */
 .article-header__languages {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-35, 5px);
-  margin: 0;
-  padding: var(--spacing-25, 2px) 0;
-  border: none;
-  background: transparent;
-  font: inherit;
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-small, 14px);
-  color: var(--color-progressive);
-  cursor: pointer;
-}
-
-.article-header__languages:hover {
-  text-decoration: underline;
-}
-
-.article-header__lang-icon {
-  flex-shrink: 0;
-  color: var(--color-progressive);
-}
-
-.article-header__caret {
-  flex-shrink: 0;
-  opacity: 0.85;
-  color: var(--color-progressive);
+  margin-inline-end: calc(-1 * var(--spacing-75));
+  font-size: var(--font-size-small);
 }
 
 .article-header__lang-panel {
