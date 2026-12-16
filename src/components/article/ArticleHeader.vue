@@ -631,20 +631,28 @@ function onLanguagePick(row: ArticleLanguageLink) {
   background-color: transparent;
 }
 
-.article-header__tab:hover {
-  text-decoration: underline;
-}
-
 .article-header__tab--active {
   color: var(--color-base);
 }
 
-.article-header__tab--active:hover {
+.article-header__tab--active::after {
+  background-color: var(--color-base);
+}
+
+/* Vector 2022 tab hover: no text underline; the 2px bar turns progressive-hover
+   on every tab, selected included. Unselected text takes the hover colour too;
+   selected text stays base. */
+.article-header[data-skin='desktop'] .article-header__tab:is(:hover, :focus-visible) {
   text-decoration: none;
 }
 
-.article-header__tab--active::after {
-  background-color: var(--color-base);
+.article-header[data-skin='desktop'] .article-header__tab:is(:hover, :focus-visible)::after {
+  background-color: var(--color-progressive--hover);
+}
+
+.article-header[data-skin='desktop']
+  .article-header__tab:not(.article-header__tab--active):is(:hover, :focus-visible) {
+  color: var(--color-progressive--hover);
 }
 
 .article-header__tagline {
