@@ -121,9 +121,8 @@ function enhanceMobileSectionHeadings(root: HTMLElement, app: boolean) {
     if (!parent || parent.tagName !== 'SECTION') return
 
     const canCollapse = !app || sectionHeadingMatches(h2, APP_END_MATTER)
-    // In an app article only the end matter collapses, and closed is its
-    // resting state.
-    const startCollapsed = canCollapse && app
+    // Collapsible sections start closed in Minerva and in app end matter.
+    const startCollapsed = canCollapse
 
     const titleText = h2.textContent?.trim() ?? ''
     h2.textContent = ''
@@ -178,26 +177,6 @@ function enhanceMobileSectionHeadings(root: HTMLElement, app: boolean) {
       h2.classList.add('protowiki-mobile-h2--collapsed')
     }
 
-    function toggle() {
-      const collapsed = body.classList.toggle('protowiki-mobile-section-body--collapsed')
-      h2.classList.toggle('protowiki-mobile-h2--collapsed', collapsed)
-      h2.setAttribute('aria-expanded', collapsed ? 'false' : 'true')
-      chevron.innerHTML = mobileH2ChevronSvg(collapsed)
-    }
-
-    h2.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('.protowiki-mobile-h2__edit')) return
-      toggle()
-    })
-
-    h2.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        if ((e.target as HTMLElement).closest('.protowiki-mobile-h2__edit')) return
-        e.preventDefault()
-        toggle()
-      }
-    })
-
     editBtn.addEventListener('keydown', (e) => {
       e.stopPropagation()
     })
@@ -205,6 +184,89 @@ function enhanceMobileSectionHeadings(root: HTMLElement, app: boolean) {
     editBtn.addEventListener('click', (e) => {
       e.stopPropagation()
     })
+  })
+}
+
+// Delegate to the parser root because editable custom articles serialize and
+// recreate their enhanced HTML; listeners attached to a heading are lost.
+function setMobileSectionCollapsed(h2: HTMLElement, collapsed: boolean) {
+  const body = h2.nextElementSibling
+  const chevron = h2.querySelector('.protowiki-mobile-h2__chevron')
+  if (!body?.classList.contains('protowiki-mobile-section-body') || !chevron) return
+  body.classList.toggle('protowiki-mobile-section-body--collapsed', collapsed)
+  h2.classList.toggle('protowiki-mobile-h2--collapsed', collapsed)
+  h2.setAttribute('aria-expanded', collapsed ? 'false' : 'true')
+  chevron.innerHTML = mobileH2ChevronSvg(collapsed)
+}
+
+function toggleMobileHeading(event: MouseEvent | KeyboardEvent): boolean {
+  if (effectiveSkin.value !== 'mobile') return false
+  const target = event.target
+  if (!(target instanceof Element) || target.closest('.protowiki-mobile-h2__edit')) return false
+  const h2 = target.closest<HTMLElement>('.protowiki-mobile-h2[aria-expanded]')
+  if (!h2) return false
+  setMobileSectionCollapsed(h2, h2.getAttribute('aria-expanded') === 'true')
+  return true
+}
+
+function handleArticleKeydown(event: KeyboardEvent) {
+  if ((event.key === 'Enter' || event.key === ' ') && toggleMobileHeading(event)) {
+    event.preventDefault()
+  }
+}
+
+function handleArticleClick(event: MouseEvent) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return
+  if (toggleMobileHeading(event)) return
+  if (effectiveSkin.value !== 'mobile' || props.app || !(event.target instanceof Element)) return
+
+  // Open folded ancestors before the browser follows an in-page link. Let the
+  // browser retain native fragment navigation, scrolling and history.
+  const href = event.target.closest('a[href]')?.getAttribute('href')
+  if (!href?.startsWith('#') || href.length < 2) return
+  if (revealMobileFragment(href)) handledFragment = href
+}
+
+function revealMobileFragment(hash: string): HTMLElement | null {
+  let id: string
+  try {
+    id = decodeURIComponent(hash.slice(1))
+  } catch {
+    return null
+  }
+  const target = document.getElementById(id)
+  const root = mwParserOutputRef.value
+  if (!target || !root?.contains(target)) return null
+  let body = target.closest('.protowiki-mobile-section-body--collapsed')
+  while (body) {
+    const h2 = body.previousElementSibling
+    if (!(h2 instanceof HTMLElement)) break
+    setMobileSectionCollapsed(h2, false)
+    body = body.parentElement?.closest('.protowiki-mobile-section-body--collapsed') ?? null
+  }
+  return target
+}
+
+let handledFragment: string | null = null
+
+function revealInitialMobileFragment() {
+  // A deep link may arrive before the article HTML is rendered. Handle it once
+  // per hash so ordinary updates do not reopen a user-collapsed section.
+  const hash = window.location.hash
+  if (!hash || hash === handledFragment) return
+  const target = revealMobileFragment(hash)
+  if (!target) return
+  handledFragment = hash
+  requestAnimationFrame(() => {
+    if (target.isConnected && window.location.hash === hash) target.scrollIntoView()
   })
 }
 
@@ -244,6 +306,7 @@ async function applyMobileEnhancements() {
   if (!root) return
   if (props.app) markEndMatterStart(root, APP_END_MATTER)
   enhanceMobileSectionHeadings(root, props.app)
+  if (!props.app) revealInitialMobileFragment()
   enhanceMobileLeadInfoboxOrder(root)
   // After the reorder — it matches `:scope > table.infobox`, which the wrapper
   // would put out of reach.
@@ -278,7 +341,12 @@ onUpdated(() => {
       so desktop gets a fresh tree without mobile accordion mutations.
       Parser RL (.mw-parser-output) ships from src/styles/wiki-skins/.
     -->
-    <div ref="mwParserOutputRef" class="mw-parser-output">
+    <div
+      ref="mwParserOutputRef"
+      class="mw-parser-output"
+      @click="handleArticleClick"
+      @keydown="handleArticleKeydown"
+    >
       <div :key="effectiveSkin" class="protowiki-parser-slot-root">
         <slot />
       </div>
